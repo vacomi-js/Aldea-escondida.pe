@@ -1,0 +1,6 @@
+# Ocultar el cliente de Supabase por completo porque tiene las llaves fijas
+js/supabaseClient.js
+
+# Carpetas del editor del sistema
+.vscode/
+.DS_Store

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aldea Escondida</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <!-- Primer elemento de la cabecera -->
+      <h1 class="cabecera__titulo">Aldea Escondida</h1>
+
+      <!-- Segundo elemento de la cabecera -->
+      <div class="cabecera__user">
+        <svg class="icon-svg-small">
+          <use href="img/icons.svg#icon-user"></use>
+        </svg>
+        <span class="cabecera__usertype">ADMIN</span>
+
+        <button class="cabecera__logout" id="btn-logout">
+          <svg class="icon-svg-small">
+            <use href="img/icons.svg#icon-logout"></use>
+          </svg>
+          Salir
+        </button>
+      </div>
+    </header>
+
+    <!-- Sección de acciones -->
+    <div class="acciones">
+      <!-- Buscador -->
+      <div class="busqueda">
+        <select name="tipoBusqueda" id="select-tipo-busqueda">
+          <option value="nombres">Nombres</option>
+          <option value="apellidos">Apellidos</option>
+          <option value="dni">DNI</option>
+        </select>
+
+        <input
+          type="text"
+          class="input-busqueda"
+          placeholder="Buscar por nombre o apellido..."
+          id="input-busqueda"
+        />
+
+        <button class="btn__buscar" id="btn-buscar">
+          <svg class="icon-svg-small">
+            <use href="img/icons.svg#icon-search"></use>
+          </svg>
+          <span class="btn-text">Buscar</span>
+        </button>
+      </div>
+
+      <!-- Botón de registro -->
+      <div class="acciones__registrar">
+        <button class="btn btn-primario" id="btn-nuevoContacto">
+          <svg class="icon-svg-small">
+            <use href="img/icons.svg#icon-addUser"></use>
+          </svg>
+          <span class="btn-text">Registrar</span>
+        </button>
+      </div>
+    </div>
+    <main class="contenedor-principal">
+      <div class="contenedor-tabla">
+        <div class="cabecera-tabla">
+          <h2 class="cabecera-tabla__titulo">Directorio de Contactos</h2>
+          <span class="cabecera-tabla__contador" id="contador-contactos"
+            >Total: 0</span
+          >
+        </div>
+
+        <table class="tabla-contactos">
+          <thead>
+            <tr>
+              <th>Nombres</th>
+              <th>Apellidos</th>
+              <th>Edad</th>
+              <th class="centro">Sexo</th>
+              <th>Estado</th>
+              <th class="centro">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <div class="modal-formulario" id="modal-formulario">
+      <form class="formulario" action="">
+        <div class="formulario__cabecera">
+          <h2 class="formulario__titulo">Registrar Nuevo Contacto</h2>
+          <button class="btn-cerrar">✖</button>
+        </div>
+        <div class="formulario__contenido">
+          <div class="grupo-formulario">
+            <label for="nombres">Nombres:</label>
+            <div class="input-contenedor">
+              <input
+                type="text"
+                id="nombres"
+                name="nombres"
+                required
+                autocomplete="off"
+                data-np-autofill="false"
+              />
+            </div>
+          </div>
+
+          <div class="grupo-formulario">
+            <label for="apellidos">Apellidos:</label>
+            <div class="input-contenedor">
+              <input
+                type="text"
+                id="apellidos"
+                name="apellidos"
+                required
+                autocomplete="off"
+                data-np-autofill="false"
+              />
+            </div>
+          </div>
+
+          <div class="grupo-formulario">
+            <label for="sexo" required>Sexo:</label>
+            <select id="sexo" name="sexo" required>
+              <option value="">Selecciona el sexo</option>
+              <option value="femenino">Femenino</option>
+              <option value="masculino">Masculino</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="grupo-formulario">
+            <label for="fecha-nacimiento">Fecha de Nacimiento:</label>
+            <div class="input-contenedor">
+              <input
+                type="date"
+                id="fecha-nacimiento"
+                name="fecha_nacimiento"
+              />
+            </div>
+          </div>
+
+          <div class="grupo-formulario">
+            <label for="dni" required>DNI / Documento:</label>
+            <div class="input-contenedor">
+              <input
+                type="text"
+                id="dni"
+                name="dni"
+                autocomplete="off"
+                data-np-autofill="false"
+              />
+            </div>
+          </div>
+
+          <div class="grupo-formulario">
+            <label for="telefono">Teléfono:</label>
+            <div class="input-contenedor">
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                autocomplete="off"
+                data-np-autofill="false"
+              />
+            </div>
+          </div>
+
+          <div class="grupo-formulario">
+            <label for="estudios">Estudios / Ocupación:</label>
+            <div class="input-contenedor">
+              <input
+                type="text"
+                id="estudios"
+                name="estudios"
+                autocomplete="off"
+                data-np-autofill="false"
+              />
+            </div>
+          </div>
+
+          <div class="grupo-formulario">
+            <label for="procedencia">Origen / Procedencia:</label>
+            <div class="input-contenedor">
+              <input
+                type="text"
+                id="procedencia"
+                name="procedencia"
+                autocomplete="off"
+                data-np-autofill="false"
+              />
+            </div>
+          </div>
+
+          <div class="grupo-formulario ancho-completo">
+            <label for="observaciones">Observaciones:</label>
+            <textarea
+              id="observaciones"
+              name="observaciones"
+              rows="2"
+            ></textarea>
+          </div>
+        </div>
+        <div class="formulario__acciones">
+          <button type="submit" class="btn btn-primario">Registrar</button>
+          <button class="btn btn-cancelar">Cancelar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-detalles" id="modal-detalles">
+      <div class="tarjeta-perfil">
+        <div class="tarjeta-perfil__cabecera">
+          <h2 class="tarjeta-perfil__titulo">Detalles del Contacto</h2>
+          <button class="btn-cerrar">✖</button>
+        </div>
+
+        <div class="tarjeta-perfil__cuerpo">
+          <div class="perfil-avatar">
+            <div class="avatar-circulo female">
+              <svg class="icon-svg-grande">
+                <use href="img/icons.svg#icon-female"></use>
+              </svg>
+            </div>
+          </div>
+
+          <h3 class="perfil-nombres" id="detalle-nombre-completo">
+            Eny Mendoza Ríos
+          </h3>
+
+          <div class="perfil-info-bloque">
+            <div class="info-nacimiento">
+              <span class="nacimiento-edad">28 años</span>
+              <span class="nacimiento-signo">
+                <svg class="icon-svg-small">
+                  <use href="img/icons.svg#icon-capricornio"></use>
+                </svg>
+                Capricornio</span
+              >
+              <span class="nacimiento-fecha">15/01/1998</span>
+              <span class="nacimiento-countdown">
+                <svg class="icon-svg-small">
+                  <use href="img/icons.svg#icon-cake"></use>
+                </svg>
+                120 días
+              </span>
+            </div>
+            <p class="alerta-vacia oculto" id="alerta-nacimiento">
+              No hay información acerca de la fecha de nacimiento.
+            </p>
+          </div>
+
+          <div class="perfil-info-bloque flex-centro">
+            <div class="perfil-info__id">
+              <svg class="icon-svg-small">
+                <use href="img/icons.svg#icon-id"></use>
+              </svg>
+              <span class="info-dni oculto" id="detalle-dni">71234568</span>
+              <span class="alerta-vacia" id="alerta-dni">
+                No hay información.
+              </span>
+            </div>
+            <div class="perfil-info__telefono">
+              <svg class="icon-svg-small">
+                <use href="img/icons.svg#icon-phone"></use>
+              </svg>
+              <span class="info-telefono" id="detalle-telefono">
+                987654321
+              </span>
+              <span class="alerta-vacia oculto" id="alerta-telefono">
+                No hay información.
+              </span>
+            </div>
+          </div>
+
+          <div class="perfil-columnas">
+            <div class="columna-dato">
+              <span class="etiqueta-pequena">Estudios / Ocupación</span>
+              <span class="valor-texto" id="detalle-estudios"
+                >Administración de Empresas</span
+              >
+            </div>
+            <div class="columna-dato alinear-derecha">
+              <span class="etiqueta-pequena">Origen / Procedencia</span>
+              <span class="valor-texto" id="detalle-procedencia"
+                >Lima, Perú</span
+              >
+            </div>
+          </div>
+
+          <div class="perfil-notas">
+            <span class="etiqueta-pequena">Notas</span>
+            <p class="texto-notas" id="detalle-notas">
+              Conocida en la conferencia anual de tecnología. Excelente contacto
+              para proyectos futuros.
+            </p>
+          </div>
+        </div>
+
+        <div class="tarjeta-perfil__acciones">
+          <p class="texto-auditoria">Última edición: 21/03/2026</p>
+          <div class="botones-derecha">
+            <button class="btn btn-primario btn-editar-perfil">Editar</button>
+            <button class="btn btn-cancelar btn-cerrar-perfil">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
