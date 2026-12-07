@@ -4,17 +4,22 @@
 import { supabaseClient } from "./supabaseClient.js";
 
 // Verificación inmediata de sesión antes de renderizar cualquier elemento
-const {
-  data: { session },
-} = await supabaseClient.auth.getSession();
+const { data, error } = await supabaseClient.auth.getSession();
+
+if (error) {
+  console.error("Error al verificar sesión:", error);
+  window.location.href = "login.html";
+}
+
+const session = data?.session;
 
 if (!session) {
   window.location.href = "login.html";
 }
 
-/* ==========================================================================
+/* ========================================================================
    2. VARIABLES GLOBALES Y ELEMENTOS DEL DOM
-   ========================================================================== */
+====================================================================== */
 let listaContactos = []; // Memoria caché local de los contactos procesados
 let idContactoEnEdicion = null; // Almacena el ID único de Supabase al editar
 
@@ -38,6 +43,8 @@ const btnSubmitFormulario = document.querySelector(
 const btnBuscar = document.getElementById("btn-buscar");
 const inputBusqueda = document.getElementById("input-busqueda");
 const selectBusqueda = document.getElementById("select-tipo-busqueda");
+const btnLimpiarBusqueda = document.getElementById("btn-limpiar-busqueda");
+const mensajeSinResultados = document.getElementById("mensaje-sin-resultados");
 
 // --- Botones para cerrar Ventanas Emergentes ---
 const btnCerrarFormularioX = document.querySelector(
@@ -121,24 +128,63 @@ function dibujarTabla(lista = listaContactos) {
         : "Incompleto";
     const fila = document.createElement("tr");
 
-    fila.innerHTML = `
-      <td><strong>${contacto.nombres}</strong></td>
-      <td>${contacto.apellidos}</td>
-      <td>${contacto.edadCalculada ? contacto.edadCalculada + " años" : "-"}</td>
-      <td class="centro" title="${contacto.sexo}">
-        <svg class="icon-svg ${claseColor}">
-          <use href="img/icons.svg${idSvg}"></use>
-        </svg>
-      </td>
-      <td>${textoEstado}</td>
-      <td class="centro">
-        <button class="btn-info" data-id="${indiceReal}">Más información</button>
-      </td>
-    `;
+    const tdNombres = document.createElement("td");
+    const strongNombres = document.createElement("strong");
+    strongNombres.textContent = contacto.nombres || "";
+    tdNombres.appendChild(strongNombres);
+    fila.appendChild(tdNombres);
+
+    const tdApellidos = document.createElement("td");
+    tdApellidos.textContent = contacto.apellidos || "";
+    fila.appendChild(tdApellidos);
+
+    const tdEdad = document.createElement("td");
+    tdEdad.textContent = contacto.edadCalculada
+      ? `${contacto.edadCalculada} años`
+      : "-";
+    fila.appendChild(tdEdad);
+
+    const tdSexo = document.createElement("td");
+    tdSexo.classList.add("centro");
+    tdSexo.title = contacto.sexo || "";
+    const svgSexo = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "svg",
+    );
+    svgSexo.setAttribute("class", `icon-svg ${claseColor}`);
+    const useSexo = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "use",
+    );
+    useSexo.setAttribute("href", `img/icons.svg${idSvg}`);
+    svgSexo.appendChild(useSexo);
+    tdSexo.appendChild(svgSexo);
+    fila.appendChild(tdSexo);
+
+    const tdEstado = document.createElement("td");
+    tdEstado.textContent = textoEstado;
+    fila.appendChild(tdEstado);
+
+    const tdAcciones = document.createElement("td");
+    tdAcciones.classList.add("centro");
+    const botonInfo = document.createElement("button");
+    botonInfo.className = "btn-info";
+    botonInfo.dataset.id = indiceReal;
+    botonInfo.textContent = "Más información";
+    tdAcciones.appendChild(botonInfo);
+    fila.appendChild(tdAcciones);
+
     cuerpoTabla.appendChild(fila);
   });
 
   contadorContactos.textContent = `Resultados: ${lista.length}`;
+
+  // Mostrar u ocultar mensaje si no hay coincidencias al buscar
+  if (lista.length === 0 && inputBusqueda.value.trim() !== "") {
+    mensajeSinResultados.classList.remove("oculto");
+  } else {
+    mensajeSinResultados.classList.add("oculto");
+  }
 }
 
 function ocultarModales() {
@@ -241,14 +287,41 @@ function cargarDatosPerfil(indice) {
       `${partesFecha[2]}/${partesFecha[1]}/${partesFecha[0]}`;
     document.querySelector(".nacimiento-edad").textContent =
       `${contacto.edadCalculada} años`;
-    document.querySelector(".nacimiento-signo").innerHTML = `
-      <svg class="icon-svg-small"><use href="img/icons.svg${contacto.datosZodiaco.icono}"></use></svg>
-      ${contacto.datosZodiaco.nombre}
-    `;
-    document.querySelector(".nacimiento-countdown").innerHTML = `
-      <svg class="icon-svg-small"><use href="img/icons.svg#icon-cake"></use></svg>
-      Faltan ${contacto.diasParaCumple} días
-    `;
+
+    const nacimientoSigno = document.querySelector(".nacimiento-signo");
+    nacimientoSigno.textContent = "";
+    const signoSvg = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "svg",
+    );
+    signoSvg.setAttribute("class", "icon-svg-small");
+    const signoUse = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "use",
+    );
+    signoUse.setAttribute(
+      "href",
+      `img/icons.svg${contacto.datosZodiaco.icono}`,
+    );
+    signoSvg.appendChild(signoUse);
+    nacimientoSigno.appendChild(signoSvg);
+    nacimientoSigno.append(" ", contacto.datosZodiaco.nombre);
+
+    const nacimientoCountdown = document.querySelector(".nacimiento-countdown");
+    nacimientoCountdown.textContent = "";
+    const countdownSvg = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "svg",
+    );
+    countdownSvg.setAttribute("class", "icon-svg-small");
+    const countdownUse = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "use",
+    );
+    countdownUse.setAttribute("href", "img/icons.svg#icon-cake");
+    countdownSvg.appendChild(countdownUse);
+    nacimientoCountdown.appendChild(countdownSvg);
+    nacimientoCountdown.append(` Faltan ${contacto.diasParaCumple} días`);
   } else {
     infoNacimiento.classList.add("oculto");
     alertaNacimiento.classList.remove("oculto");
@@ -370,7 +443,25 @@ btnCerrarPerfilX.addEventListener("click", ocultarModales);
 btnCerrarPerfilTexto.addEventListener("click", ocultarModales);
 
 // --- Eventos del Buscador ---
-btnBuscar.addEventListener("click", () => {
+// btnBuscar.addEventListener("click", () => {
+//   const criterio = selectBusqueda.value;
+//   const termino = inputBusqueda.value.toLowerCase().trim();
+
+//   if (termino === "") {
+//     dibujarTabla(listaContactos);
+//     return;
+//   }
+
+//   const resultadosFiltrados = listaContactos.filter((contacto) => {
+//     const datoAComparar = contacto[criterio]
+//       ? contacto[criterio].toLowerCase()
+//       : "";
+//     return datoAComparar.includes(termino);
+//   });
+//   dibujarTabla(resultadosFiltrados);
+// });
+// --- Eventos del Buscador ---
+function ejecutarBusqueda() {
   const criterio = selectBusqueda.value;
   const termino = inputBusqueda.value.toLowerCase().trim();
 
@@ -385,11 +476,41 @@ btnBuscar.addEventListener("click", () => {
       : "";
     return datoAComparar.includes(termino);
   });
+
   dibujarTabla(resultadosFiltrados);
+}
+
+btnBuscar.addEventListener("click", ejecutarBusqueda);
+
+// Permite buscar también al presionar Enter en el teclado
+inputBusqueda.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    ejecutarBusqueda();
+  }
 });
 
+// Comentando la siguiente linea de comando.
+// inputBusqueda.addEventListener("input", () => {
+//   if (inputBusqueda.value.trim() === "") dibujarTabla(listaContactos);
+// });
+
+// Muestra/oculta la "X" según haya texto y restaura la tabla si se vacía
 inputBusqueda.addEventListener("input", () => {
-  if (inputBusqueda.value.trim() === "") dibujarTabla(listaContactos);
+  if (inputBusqueda.value.trim() === "") {
+    btnLimpiarBusqueda.classList.add("oculto");
+    dibujarTabla(listaContactos);
+  } else {
+    btnLimpiarBusqueda.classList.remove("oculto");
+  }
+});
+
+// Acción del botón "X" para limpiar todo de golpe
+btnLimpiarBusqueda.addEventListener("click", () => {
+  inputBusqueda.value = "";
+  btnLimpiarBusqueda.classList.add("oculto");
+  dibujarTabla(listaContactos); // Esto también ocultará el mensaje rojo automáticamente
+  inputBusqueda.focus();
 });
 
 // --- Eventos de Gestión de Datos y Auth ---
@@ -407,37 +528,67 @@ if (btnLogout) {
 
 formularioHTML.addEventListener("submit", async (evento) => {
   evento.preventDefault();
+
+  // 1. Evita envíos múltiples si el botón ya está procesando
+  if (btnSubmitFormulario.disabled) return;
+
   const datosDelFormulario = new FormData(formularioHTML);
   const nuevoContacto = Object.fromEntries(datosDelFormulario.entries());
 
-  const contactoParaSQL = {
-    nombres: nuevoContacto.nombres,
-    apellidos: nuevoContacto.apellidos,
-    sexo: nuevoContacto.sexo,
-    fecha_nacimiento: nuevoContacto.fecha_nacimiento || null,
-    dni: nuevoContacto.dni || null,
-    telefono: nuevoContacto.telefono || null,
-    estudios: nuevoContacto.estudios || null,
-    procedencia: nuevoContacto.procedencia || null,
-    observaciones: nuevoContacto.observaciones || null,
-  };
+  // 2. Validación de fecha lógica (4 dígitos en el año)
+  if (nuevoContacto.fecha_nacimiento) {
+    const anio = parseInt(nuevoContacto.fecha_nacimiento.split("-")[0], 10);
+    if (anio < 1900 || anio > new Date().getFullYear()) {
+      alert("Por favor, ingresa un año de nacimiento válido (4 dígitos).");
+      return;
+    }
+  }
 
-  let resultado = idContactoEnEdicion
-    ? await supabaseClient
-        .from("app1_contactos")
-        .update(contactoParaSQL)
-        .eq("id", idContactoEnEdicion)
-        .select()
-    : await supabaseClient.from("app1_contactos").insert([contactoParaSQL]);
+  // 3. Bloqueamos el botón mientras Supabase responde
+  const textoOriginalBoton = btnSubmitFormulario.textContent;
+  btnSubmitFormulario.disabled = true;
+  btnSubmitFormulario.textContent = "Guardando...";
 
-  if (resultado.error) {
-    console.error("Error en operación:", resultado.error);
+  try {
+    const contactoParaSQL = {
+      nombres: nuevoContacto.nombres.trim(),
+      apellidos: nuevoContacto.apellidos.trim(),
+      sexo: nuevoContacto.sexo,
+      fecha_nacimiento: nuevoContacto.fecha_nacimiento || null,
+      dni: nuevoContacto.dni?.trim() || null,
+      telefono: nuevoContacto.telefono?.trim() || null,
+      estudios: nuevoContacto.estudios?.trim() || null,
+      procedencia: nuevoContacto.procedencia?.trim() || null,
+      observaciones: nuevoContacto.observaciones?.trim() || null,
+    };
+
+    const resultado = idContactoEnEdicion
+      ? await supabaseClient
+          .from("app1_contactos")
+          .update(contactoParaSQL)
+          .eq("id", idContactoEnEdicion)
+          .select()
+      : await supabaseClient.from("app1_contactos").insert([contactoParaSQL]);
+
+    if (resultado.error) {
+      console.error("Error de Supabase:", resultado.error);
+      alert(
+        "Hubo un error. Verifica que los datos sean correctos o que el DNI no esté repetido.",
+      );
+    } else {
+      idContactoEnEdicion = null;
+      await obtenerContactos();
+      ocultarModales();
+    }
+  } catch (errorRed) {
+    // Se activa si se cae el internet o falla la petición antes de llegar a Supabase
+    console.error("Error inesperado de conexión:", errorRed);
     alert(
-      "Hubo un error. Verifica que los datos sean correctos o que el DNI no esté repetido.",
+      "No se pudo conectar con el servidor. Revisa tu conexión a internet.",
     );
-  } else {
-    idContactoEnEdicion = null;
-    await obtenerContactos();
-    ocultarModales();
+  } finally {
+    // Se ejecuta SIEMPRE al final: reactiva el botón pase lo que pase
+    btnSubmitFormulario.disabled = false;
+    btnSubmitFormulario.textContent = textoOriginalBoton;
   }
 });

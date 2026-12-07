@@ -6,7 +6,7 @@
     <title>Aldea Escondida</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" cro ssorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap"
       rel="stylesheet"
@@ -52,6 +52,16 @@
           id="input-busqueda"
         />
 
+        <!-- NUEVO: Botón X oculto por defecto -->
+        <button
+          type="button"
+          class="btn-limpiar-busqueda oculto"
+          id="btn-limpiar-busqueda"
+          title="Limpiar búsqueda"
+        >
+          ✖
+        </button>
+
         <button class="btn__buscar" id="btn-buscar">
           <svg class="icon-svg-small">
             <use href="img/icons.svg#icon-search"></use>
@@ -70,6 +80,11 @@
         </button>
       </div>
     </div>
+    <!-- Mensaje de prueba -->
+    <span class="mensaje-sin-resultados oculto" id="mensaje-sin-resultados">
+      No se encontraron contactos con ese criterio
+    </span>
+
     <main class="contenedor-principal">
       <div class="contenedor-tabla">
         <div class="cabecera-tabla">
@@ -79,19 +94,21 @@
           >
         </div>
 
-        <table class="tabla-contactos">
-          <thead>
-            <tr>
-              <th>Nombres</th>
-              <th>Apellidos</th>
-              <th>Edad</th>
-              <th class="centro">Sexo</th>
-              <th>Estado</th>
-              <th class="centro">Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="cuerpo-tabla"></tbody>
-        </table>
+        <div class="tabla-deslizable">
+          <table class="tabla-contactos">
+            <thead>
+              <tr>
+                <th>Nombres</th>
+                <th>Apellidos</th>
+                <th>Edad</th>
+                <th class="centro">Sexo</th>
+                <th>Estado</th>
+                <th class="centro">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla"></tbody>
+          </table>
+        </div>
       </div>
     </main>
 
@@ -99,7 +116,7 @@
       <form class="formulario" action="">
         <div class="formulario__cabecera">
           <h2 class="formulario__titulo">Registrar Nuevo Contacto</h2>
-          <button class="btn-cerrar">✖</button>
+          <button type="button" class="btn-cerrar">✖</button>
         </div>
         <div class="formulario__contenido">
           <div class="grupo-formulario">
@@ -131,8 +148,8 @@
           </div>
 
           <div class="grupo-formulario">
-            <label for="sexo" required>Sexo:</label>
-            <select id="sexo" name="sexo" required>
+            <label for="sexo">Sexo:</label>
+            <select id="sexo" name="sexo">
               <option value="">Selecciona el sexo</option>
               <option value="femenino">Femenino</option>
               <option value="masculino">Masculino</option>
@@ -147,6 +164,8 @@
                 type="date"
                 id="fecha-nacimiento"
                 name="fecha_nacimiento"
+                min="1900-01-01"
+                max="3000-12-31"
               />
             </div>
           </div>
@@ -214,7 +233,7 @@
         </div>
         <div class="formulario__acciones">
           <button type="submit" class="btn btn-primario">Registrar</button>
-          <button class="btn btn-cancelar">Cancelar</button>
+          <button type="button" class="btn btn-cancelar">Cancelar</button>
         </div>
       </form>
     </div>
@@ -223,7 +242,7 @@
       <div class="tarjeta-perfil">
         <div class="tarjeta-perfil__cabecera">
           <h2 class="tarjeta-perfil__titulo">Detalles del Contacto</h2>
-          <button class="btn-cerrar">✖</button>
+          <button type="button" class="btn-cerrar">✖</button>
         </div>
 
         <div class="tarjeta-perfil__cuerpo">
@@ -312,7 +331,9 @@
           <p class="texto-auditoria">Última edición: 21/03/2026</p>
           <div class="botones-derecha">
             <button class="btn btn-primario btn-editar-perfil">Editar</button>
-            <button class="btn btn-cancelar btn-cerrar-perfil">Cerrar</button>
+            <button type="button" class="btn btn-cancelar btn-cerrar-perfil">
+              Cerrar
+            </button>
           </div>
         </div>
       </div>

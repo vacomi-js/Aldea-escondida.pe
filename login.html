@@ -13,11 +13,29 @@
       <form class="login__form" id="form-login">
         <div class="grupo__formulario">
           <label for="usuario">Usuario</label>
-          <input type="email" id="usuario" name="usuario" required />
+          <div class="input-contenedor">
+            <input
+              type="email"
+              id="usuario"
+              name="usuario"
+              autocomplete="off"
+              data-np-autofill="false"
+              required
+            />
+          </div>
         </div>
         <div class="grupo__formulario">
           <label for="password">Contraseña</label>
-          <input type="password" id="password" name="password" required />
+          <div class="input-contenedor">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              data-np-autofill="false"
+              required
+            />
+          </div>
         </div>
         <button type="submit" class="btn btn-primario">Ingresar</button>
       </form>
