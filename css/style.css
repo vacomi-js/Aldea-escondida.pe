@@ -219,6 +219,7 @@ body {
   border: 1px solid var(--color-borde);
   border-radius: 8px;
   flex-grow: 1;
+  min-width: 0;
   transition:
     border-color 0.3s,
     box-shadow 0.3s;
@@ -252,6 +253,7 @@ body {
 
 .input-busqueda {
   flex-grow: 1;
+  min-width: 0; /* CLAVE: Anula el ancho mínimo nativo del input en móviles */
   background-color: transparent;
   color: var(--color-texto);
   border: none;
@@ -293,6 +295,7 @@ body {
 
 /* Botón X dentro de la barra de búsqueda */
 .btn-limpiar-busqueda {
+  flex-shrink: 0; /* Evita que la X se deforme */
   background: transparent;
   border: none;
   color: var(--color-texto-mutado);
@@ -767,6 +770,10 @@ body {
   .cabecera-tabla__contador {
     padding: 0.8rem 1rem;
     font-size: 1.2rem;
+  }
+  .btn__buscar,
+  .acciones__registrar {
+    flex-shrink: 0; /* Protege los botones para que nunca se aplasten ni se salgan */
   }
 
   .cabecera-tabla__titulo {

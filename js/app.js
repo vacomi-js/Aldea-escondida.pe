@@ -1,6 +1,6 @@
 /* ==========================================================================
    1. IMPORTACIONES Y CONTROL DE ACCESO (SEGURIDAD)
-   ========================================================================== */
+   ======================================================================= */
 import { supabaseClient } from "./supabaseClient.js";
 
 // Verificación inmediata de sesión antes de renderizar cualquier elemento
