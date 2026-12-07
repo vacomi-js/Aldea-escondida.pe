@@ -188,6 +188,7 @@ function dibujarTabla(lista = listaContactos) {
 }
 
 function ocultarModales() {
+  document.body.classList.remove("modal-abierto");
   idContactoEnEdicion = null;
   modalFormulario.style.display = "none";
   modalDetalles.style.display = "none";
@@ -195,6 +196,7 @@ function ocultarModales() {
 }
 
 function abrirModalRegistro() {
+  document.body.classList.add("modal-abierto");
   ocultarModales();
   tituloFormulario.textContent = "Registrar Nuevo Contacto";
   btnSubmitFormulario.textContent = "Registrar";
@@ -202,6 +204,7 @@ function abrirModalRegistro() {
 }
 
 function abrirModalPerfil() {
+  document.body.classList.add("modal-abierto");
   ocultarModales();
   modalDetalles.style.display = "flex";
 }

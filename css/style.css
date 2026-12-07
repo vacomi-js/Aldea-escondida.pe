@@ -411,6 +411,12 @@ body {
 /* ==========================================================================
    6. COMPONENTES FLOTANTES (MODALES Y FORMULARIOS)
    ========================================================================== */
+
+/* 1. Bloquea el scroll de la tabla de fondo y evita la recarga accidental en Android */
+body.modal-abierto {
+  overflow: hidden;
+  overscroll-behavior-y: contain;
+}
 /* --- Contenedor Base Modal --- */
 .modal-formulario,
 .modal-detalles {
@@ -422,7 +428,12 @@ body {
   height: 100%;
   background-color: rgba(0, 0, 0, 0.6);
   justify-content: center;
-  align-items: center;
+  align-items: flex-start; /* Evita que la "X" de arriba quede cortada fuera de pantalla */
+  overflow-y: auto; /* Permite hacer scroll dentro del modal si es muy alto */
+  /* align-items: center; */
+
+  overscroll-behavior: contain;
+  padding: 2rem 0;
   z-index: 1000;
 }
 
@@ -513,7 +524,7 @@ body {
 /* --- Tarjeta de Perfil Avanzada (Detalles) --- */
 .tarjeta-perfil {
   background-color: var(--color-panel);
-  width: 100%;
+  width: 90%; /* Ajuste dinámico para móviles */
   max-width: 450px;
   border-radius: 1.2rem;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
@@ -655,10 +666,14 @@ body {
 }
 
 .columna-dato {
-  display: flex;
+  /* display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  width: 48%;
+  width: 48%; */
+
+  flex: 1;
+  min-width: 0; /* Permite que el texto haga salto de línea sin estirar la tarjeta */
+  overflow-wrap: break-word;
 }
 
 .alinear-derecha {
@@ -731,6 +746,40 @@ body {
   color: #000000;
 }
 
+/* Ambos formularios, registrar como detalle */
+
+.modal-formulario,
+.modal-detalles {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Evita que la "X" de arriba quede cortada fuera de pantalla */
+  overflow-y: auto; /* Permite hacer scroll dentro del modal si es muy alto */
+  overscroll-behavior: contain;
+  padding: 2rem 0;
+  z-index: 1000;
+}
+
+/* Mantener ocultos cuando tengan tu clase de ocultar (si usas .oculto o display: none) */
+.modal-formulario.oculto,
+.modal-detalles.oculto {
+  display: none;
+}
+
+/* 3. Tarjetas flotantes al 90% de ancho en móvil */
+.formulario,
+.tarjeta-perfil {
+  width: 90%;
+  max-width: 55rem; /* En PC conserva un ancho cómodo; en celular mide 90% */
+  max-height: 85dvh; /* Nunca rebasa el 85% de la altura visible del navegador móvil */
+  overflow-y: auto; /* El scroll ocurre dentro de la tarjeta sin mover el fondo */
+  box-sizing: border-box;
+  margin: auto; /* Centra verticalmente si cabe; si es largo, empieza arriba */
+  border-radius: 12px;
+}
+
 /* ==========================================================================
    7. MEDIA QUERIES (ADAPTABILIDAD MÓVIL)
    ========================================================================== */
@@ -782,5 +831,14 @@ body {
 
   .formulario__contenido {
     grid-template-columns: 1fr; /* Colapsa la grilla a una sola columna en móviles */
+  }
+}
+
+/* 4. En pantallas de celular, pasar los campos del formulario a 1 sola columna */
+@media (max-width: 600px) {
+  .formulario__contenido {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
   }
 }
