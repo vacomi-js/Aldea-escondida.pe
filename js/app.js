@@ -196,16 +196,16 @@ function ocultarModales() {
 }
 
 function abrirModalRegistro() {
-  document.body.classList.add("modal-abierto");
   ocultarModales();
+  document.body.classList.add("modal-abierto");
   tituloFormulario.textContent = "Registrar Nuevo Contacto";
   btnSubmitFormulario.textContent = "Registrar";
   modalFormulario.style.display = "flex";
 }
 
 function abrirModalPerfil() {
-  document.body.classList.add("modal-abierto");
   ocultarModales();
+  document.body.classList.add("modal-abierto");
   modalDetalles.style.display = "flex";
 }
 
@@ -336,6 +336,7 @@ function cargarDatosPerfil(indice) {
 
 function abrirModalEditar(indice) {
   ocultarModales();
+  document.body.classList.add("modal-abierto");
   const contacto = listaContactos[indice];
 
   tituloFormulario.textContent = "Editar Contacto";
